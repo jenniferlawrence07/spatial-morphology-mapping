@@ -1,0 +1,50 @@
+
+# Raw microscopy data and generated outputs
+/data/raw/*
+!/data/raw/.gitkeep
+/data/atlas/*
+!/data/atlas/.gitkeep
+/results/*
+!/results/registration/
+!/results/overlays/
+!/results/annotated_objects/
+!/results/qc/
+/results/registration/*
+!/results/registration/.gitkeep
+/results/overlays/*
+!/results/overlays/.gitkeep
+/results/annotated_objects/*
+!/results/annotated_objects/.gitkeep
+/results/qc/*
+!/results/qc/.gitkeep
+
+# Large microscopy formats
+*.vsi
+*.ets
+*.ome.tif
+*.ome.tiff
+*.tif
+*.tiff
+!tests/fixtures/*.tif
+!tests/fixtures/*.tiff
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Snakemake
+.snakemake/
+
+# Notebooks / IDE / OS
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
