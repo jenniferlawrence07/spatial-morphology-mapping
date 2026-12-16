@@ -1,0 +1,1 @@
+"""Spatial morphology mapping package."""
