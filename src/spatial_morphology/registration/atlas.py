@@ -87,3 +87,39 @@ def get_annotation_plane(
         plane_index=plane_index,
     )
 
+def lookup_structure(
+    atlas: BrainGlobeAtlas,
+    structure_id: int,
+) -> dict[str, Any] | None:
+    """Return Allen region information for one structure ID."""
+    if int(structure_id) == 0:
+        return None
+
+    matches = atlas.lookup_df.loc[
+        atlas.lookup_df["id"] == int(structure_id)
+    ]
+
+    if matches.empty:
+        raise KeyError(
+            f"Allen structure ID {structure_id} was not found."
+        )
+
+    record = matches.iloc[0]
+
+    return {
+        "id": int(record["id"]),
+        "acronym": str(record["acronym"]),
+        "name": str(record["name"]),
+    }
+
+def atlas_summary(
+    atlas: BrainGlobeAtlas,
+) -> dict[str, Any]:
+    """Return key atlas metadata for reproducibility."""
+    return {
+        "atlas_name": ALLEN_CCF_NAME,
+        "atlas_version": ALLEN_CCF_VERSION,
+        "resolution_um": tuple(atlas.resolution),
+        "orientation": atlas.orientation,
+        "shape": tuple(atlas.shape),
+    }
