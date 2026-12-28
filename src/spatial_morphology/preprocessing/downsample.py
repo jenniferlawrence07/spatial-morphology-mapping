@@ -1,4 +1,3 @@
-
 """Registration-image downsampling with explicit coordinate bookkeeping."""
 
 from __future__ import annotations

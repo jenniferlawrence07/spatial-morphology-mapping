@@ -10,7 +10,6 @@ from spatial_morphology.preprocessing.orientation import (
     validate_hemisphere,
 )
 
-
 REQUIRED_COLUMNS = {
     "sample_id",
     "mouse_id",
@@ -27,9 +26,7 @@ def load_sample_metadata(
     path = Path(path)
 
     if not path.exists():
-        raise FileNotFoundError(
-            f"Sample metadata file not found: {path}"
-        )
+        raise FileNotFoundError(f"Sample metadata file not found: {path}")
 
     data = pd.read_csv(
         path,
@@ -47,14 +44,11 @@ def validate_sample_metadata(
     data: pd.DataFrame,
 ) -> pd.DataFrame:
     """Validate required sample metadata fields."""
-    missing = sorted(
-        REQUIRED_COLUMNS.difference(data.columns)
-    )
+    missing = sorted(REQUIRED_COLUMNS.difference(data.columns))
 
     if missing:
         raise ValueError(
-            "Sample metadata is missing required "
-            f"columns: {missing}"
+            f"Sample metadata is missing required columns: {missing}"
         )
 
     result = data.copy()
@@ -67,21 +61,11 @@ def validate_sample_metadata(
     ]:
         if result[column].isna().any():
             raise ValueError(
-                f"Metadata column {column!r} "
-                "contains missing values."
+                f"Metadata column {column!r} contains missing values."
             )
 
-        if (
-            result[column]
-            .astype(str)
-            .str.strip()
-            .eq("")
-            .any()
-        ):
-            raise ValueError(
-                f"Metadata column {column!r} "
-                "contains blank values."
-            )
+        if result[column].astype(str).str.strip().eq("").any():
+            raise ValueError(f"Metadata column {column!r} contains blank values.")
 
     if result["sample_id"].duplicated().any():
         duplicates = result.loc[
@@ -90,14 +74,10 @@ def validate_sample_metadata(
         ].tolist()
 
         raise ValueError(
-            "sample_id values must be unique; "
-            f"duplicates: {duplicates}"
+            f"sample_id values must be unique; duplicates: {duplicates}"
         )
 
-    result["hemisphere"] = (
-        result["hemisphere"]
-        .map(validate_hemisphere)
-    )
+    result["hemisphere"] = result["hemisphere"].map(validate_hemisphere)
 
     if "pixel_size_um" in result.columns:
         numeric = pd.to_numeric(
@@ -105,15 +85,10 @@ def validate_sample_metadata(
             errors="coerce",
         )
 
-        invalid = (
-            result["pixel_size_um"].notna()
-            & numeric.isna()
-        )
+        invalid = result["pixel_size_um"].notna() & numeric.isna()
 
         if invalid.any():
-            raise ValueError(
-                "pixel_size_um must be numeric when provided."
-            )
+            raise ValueError("pixel_size_um must be numeric when provided.")
 
         result["pixel_size_um"] = numeric
 
@@ -125,14 +100,11 @@ def get_sample_record(
     sample_id: str,
 ) -> pd.Series:
     """Return exactly one sample metadata record."""
-    matches = data.loc[
-        data["sample_id"] == str(sample_id)
-    ]
+    matches = data.loc[data["sample_id"] == str(sample_id)]
 
     if len(matches) != 1:
         raise KeyError(
-            "Expected exactly one metadata row for "
-            f"sample_id={sample_id!r}."
+            f"Expected exactly one metadata row for sample_id={sample_id!r}."
         )
 
     return matches.iloc[0]

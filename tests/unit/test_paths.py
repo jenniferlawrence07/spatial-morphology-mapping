@@ -1,4 +1,3 @@
-
 from spatial_morphology.utils.paths import resolve_project_path
 
 

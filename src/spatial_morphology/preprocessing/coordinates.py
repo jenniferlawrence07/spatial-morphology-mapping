@@ -1,8 +1,8 @@
 
 """Coordinate-space utilities.
 
-Conventions
------------
+Conventions:
+
 x = horizontal image coordinate = column
 y = vertical image coordinate = row
 
@@ -78,7 +78,9 @@ def _as_points(points_xy: np.ndarray) -> np.ndarray:
     points = np.asarray(points_xy, dtype=float)
     if points.ndim == 1:
         if points.shape[0] != 2:
-            raise ValueError("A single point must contain exactly two values: x, y.")
+            raise ValueError(
+                "A single point must contain exactly two values: x, y."
+            )
         points = points.reshape(1, 2)
     if points.ndim != 2 or points.shape[1] != 2:
         raise ValueError("Points must have shape (N, 2) in x,y order.")
