@@ -47,9 +47,7 @@ def object_coordinate_qc(
             f"columns: {sorted(missing)}"
         )
 
-    points = objects[
-        ["x_px", "y_px"]
-    ].to_numpy(dtype=float)
+    points = objects[["x_px", "y_px"]].to_numpy(dtype=float)
 
     valid = validate_coordinates_in_bounds(
         points,

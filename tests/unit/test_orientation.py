@@ -1,4 +1,3 @@
-
 import numpy as np
 import pytest
 
@@ -16,4 +15,6 @@ def test_hemisphere_validation():
 
 def test_mirror_points():
     points = np.array([[0, 5], [9, 5]], dtype=float)
-    np.testing.assert_allclose(mirror_points_horizontal(points, 10), [[9, 5], [0, 5]])
+    np.testing.assert_allclose(
+        mirror_points_horizontal(points, 10), [[9, 5], [0, 5]]
+    )

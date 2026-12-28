@@ -27,9 +27,7 @@ def test_invalid_orientation_rejected():
 
 def test_extract_coronal_plane():
     """A coronal plane should preserve the other two dimensions."""
-    volume = np.arange(
-        4 * 3 * 5
-    ).reshape(4, 3, 5)
+    volume = np.arange(4 * 3 * 5).reshape(4, 3, 5)
 
     plane = extract_coronal_plane(
         volume,

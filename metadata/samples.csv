@@ -1,0 +1,2 @@
+sample_id,mouse_id,section_id,slide_id,hemisphere,image_file,dapi_channel_index,max_dim,mode_name,object_file,coordinate_file,halo_image,frame,atlas_dir,atlas_name,atlas_version,atlas_ap_index,landmark_file,reflection,damage_file
+S01,M01,001,L01,left,data/raw/S01.tif,0,2000,points,data/raw/cells.csv,,,unconfirmed,data/atlas/pilot,allen-adult-mouse-ccf-atlas,VERIFY,VERIFY,metadata/landmarks/S01.csv,no,

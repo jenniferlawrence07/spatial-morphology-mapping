@@ -14,7 +14,11 @@ def select_channel(
 ) -> np.ndarray:
     """Return a 2D plane without guessing ambiguous multidimensional layouts."""
     data = np.asarray(array)
+    if axes and "".join(a for a in axes.upper() if a in "YX") != "YX":
+        raise ValueError("Export in YX order before processing.")
     if data.ndim == 2:
+        if channel_index not in (None, 0):
+            raise IndexError("Only channel 0 exists.")
         return data
     if axes is None:
         raise ValueError(
@@ -37,7 +41,9 @@ def select_channel(
                 index.append(0)
             else:
                 if not 0 <= channel_index < size:
-                    raise IndexError("channel_index is outside the channel/sample dimension.")
+                    raise IndexError(
+                        "channel_index is outside the channel/sample dimension."
+                    )
                 index.append(channel_index)
         elif axis in {"T", "Z", "I", "Q"}:
             if size != 1:
@@ -50,5 +56,7 @@ def select_channel(
 
     plane = data[tuple(index)]
     if plane.ndim != 2:
-        raise ValueError(f"Selection did not produce a 2D YX plane: {plane.shape}")
+        raise ValueError(
+            f"Selection did not produce a 2D YX plane: {plane.shape}"
+        )
     return plane

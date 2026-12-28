@@ -1,4 +1,3 @@
-
 import numpy as np
 
 from spatial_morphology.preprocessing.coordinates import (
@@ -10,7 +9,9 @@ from spatial_morphology.preprocessing.coordinates import (
 def test_round_trip_coordinates():
     transform = ScaleTransform(40000, 30000, 2000, 1500)
     points = np.array([[0.0, 0.0], [10000.0, 12000.0], [39999.0, 29999.0]])
-    recovered = transform.registration_to_fullres(transform.fullres_to_registration(points))
+    recovered = transform.registration_to_fullres(
+        transform.fullres_to_registration(points)
+    )
     np.testing.assert_allclose(recovered, points)
 
 

@@ -1,4 +1,3 @@
-
 """Explicit hemisphere/orientation helpers.
 
 No orientation change is applied automatically. Any flip must be intentional and recorded.

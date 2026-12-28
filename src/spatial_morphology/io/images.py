@@ -1,6 +1,6 @@
 """Microscopy image I/O.
 
-Core production input is TIFF/OME-TIFF. Olympus/Evident VSI is supported in two
+Core production input is TIFF. Olympus/Evident VSI is supported in two
 ways:
 1. inspection and embedded-preview extraction with tifffile; and
 2. optional direct full-pixel reading through bioio-vsi when the complete
@@ -66,9 +66,7 @@ def _spatial_shape(
     axes = axes.upper()
 
     if "Y" not in axes or "X" not in axes:
-        raise ValueError(
-            f"Image axes must contain Y and X; received {axes!r}."
-        )
+        raise ValueError(f"Image axes must contain Y and X; received {axes!r}.")
 
     return (
         int(shape[axes.index("Y")]),
@@ -85,9 +83,7 @@ def inspect_tiff(
 
     with tifffile.TiffFile(p) as tf:
         if not 0 <= series_index < len(tf.series):
-            raise IndexError(
-                "series_index is outside available TIFF series."
-            )
+            raise IndexError("series_index is outside available TIFF series.")
 
         series = tf.series[series_index]
         levels = []
@@ -102,10 +98,7 @@ def inspect_tiff(
             levels.append(
                 {
                     "level": i,
-                    "shape": tuple(
-                        int(value)
-                        for value in level.shape
-                    ),
+                    "shape": tuple(int(value) for value in level.shape),
                     "axes": axes,
                     "height": height,
                     "width": width,
@@ -170,16 +163,12 @@ def load_tiff_plane(
 
     with tifffile.TiffFile(p) as tf:
         if not 0 <= series_index < len(tf.series):
-            raise IndexError(
-                "series_index is outside available TIFF series."
-            )
+            raise IndexError("series_index is outside available TIFF series.")
 
         series = tf.series[series_index]
 
         if not 0 <= level_index < len(series.levels):
-            raise IndexError(
-                "level_index is outside available pyramid levels."
-            )
+            raise IndexError("level_index is outside available pyramid levels.")
 
         level = series.levels[level_index]
 
@@ -223,10 +212,7 @@ def find_vsi_companion_dir(
 ) -> Path | None:
     """Locate the companion directory containing VSI ETS pixel data."""
     for candidate in vsi_companion_candidates(path):
-        if (
-            candidate.is_dir()
-            and any(candidate.rglob("*.ets"))
-        ):
+        if candidate.is_dir() and any(candidate.rglob("*.ets")):
             return candidate
 
     return None
@@ -243,19 +229,12 @@ def inspect_vsi_container(
     with tifffile.TiffFile(p) as tf:
         for i, page in enumerate(tf.pages):
             sis = page.tags.get("OlympusSIS")
-            sis_value = (
-                sis.value
-                if sis is not None
-                else None
-            )
+            sis_value = sis.value if sis is not None else None
 
             pages.append(
                 {
                     "page": i,
-                    "shape": tuple(
-                        int(value)
-                        for value in page.shape
-                    ),
+                    "shape": tuple(int(value) for value in page.shape),
                     "dtype": str(page.dtype),
                     "compression": str(page.compression),
                     "olympus_sis": sis_value,
@@ -267,11 +246,7 @@ def inspect_vsi_container(
     return {
         "path": str(p),
         "file_size_bytes": p.stat().st_size,
-        "companion_ets_dir": (
-            str(companion)
-            if companion
-            else None
-        ),
+        "companion_ets_dir": (str(companion) if companion else None),
         "full_pixel_data_available": companion is not None,
         "pages": pages,
     }
@@ -287,9 +262,7 @@ def load_vsi_preview(
     """
     p = _require_file(path)
 
-    candidates: list[
-        tuple[int, np.ndarray]
-    ] = []
+    candidates: list[tuple[int, np.ndarray]] = []
 
     with tifffile.TiffFile(p) as tf:
         for i, page in enumerate(tf.pages):
@@ -301,9 +274,7 @@ def load_vsi_preview(
             except Exception:
                 continue
 
-            candidates.append(
-                (i, array)
-            )
+            candidates.append((i, array))
 
     if not candidates:
         raise RuntimeError(
@@ -314,10 +285,7 @@ def load_vsi_preview(
 
     _, plane = max(
         candidates,
-        key=lambda item: (
-            item[1].shape[0]
-            * item[1].shape[1]
-        ),
+        key=lambda item: item[1].shape[0] * item[1].shape[1],
     )
 
     return LoadedImage(
@@ -352,8 +320,8 @@ def load_vsi_full_plane(
         )
 
     try:
-        from bioio import BioImage
         import bioio_vsi  # noqa: F401
+        from bioio import BioImage
     except ImportError as exc:
         raise ImportError(
             "Direct VSI reading requires optional dependencies. "
@@ -371,12 +339,7 @@ def load_vsi_full_plane(
 
     physical_sizes = image.physical_pixel_sizes
 
-    names = tuple(
-        str(name)
-        for name in (
-            image.channel_names or ()
-        )
-    )
+    names = tuple(str(name) for name in (image.channel_names or ()))
 
     return LoadedImage(
         array=np.asarray(plane),
@@ -388,14 +351,10 @@ def load_vsi_full_plane(
         preview_only=False,
         coordinate_mapping_supported=True,
         pixel_size_x_um=(
-            float(physical_sizes.X)
-            if physical_sizes.X is not None
-            else None
+            float(physical_sizes.X) if physical_sizes.X is not None else None
         ),
         pixel_size_y_um=(
-            float(physical_sizes.Y)
-            if physical_sizes.Y is not None
-            else None
+            float(physical_sizes.Y) if physical_sizes.Y is not None else None
         ),
         channel_names=names,
     )

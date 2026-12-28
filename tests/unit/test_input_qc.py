@@ -1,4 +1,3 @@
-
 import pandas as pd
 
 from spatial_morphology.qc.input_qc import object_coordinate_qc
